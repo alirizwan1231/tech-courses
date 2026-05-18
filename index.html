@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Courses 2026 by Ali</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #16161f;
+            --bg-card-hover: #1e1e2e;
+            --border: rgba(255,255,255,0.06);
+            --border-hover: rgba(255,255,255,0.12);
+            --text-primary: #f0f0f5;
+            --text-secondary: #8b8b9a;
+            --text-muted: #5a5a6e;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.3);
+            --success: #22c55e;
+            --error: #ef4444;
+            --gradient-1: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+            --gradient-2: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background mesh */
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-mesh::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 10%, rgba(6, 182, 212, 0.05) 0%, transparent 40%);
+            animation: meshMove 20s ease-in-out infinite;
+        }
+
+        @keyframes meshMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(2%, 2%) rotate(1deg); }
+            66% { transform: translate(-1%, 1%) rotate(-1deg); }
+        }
+
+        /* Noise texture overlay */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Main container */
+        .app {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 48px 0 32px;
+            text-align: center;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 20px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .logo-badge .pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .logo-badge .pulse::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s ease-out infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        h1 .gradient-text {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        /* Search Section */
+        .search-section {
+            max-width: 680px;
+            margin: 0 auto 48px;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--accent-light);
+            box-shadow: 0 0 0 4px var(--accent-glow), 0 8px 32px rgba(99, 102, 241, 0.15);
+            transform: translateY(-1px);
+        }
+
+        .search-icon {
+            padding: 0 16px;
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-family: inherit;
+            padding: 14px 0;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-btn {
+            padding: 12px 24px;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .search-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .stat-item i {
+            color: var(--accent-light);
+        }
+
+        .stat-item .count {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Course Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+            margin-bottom: 64px;
+        }
+
+        /* Course Card */
+        .course-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: block;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        }
+
+        .course-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.08) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .course-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(99, 102, 241, 0.1);
+            background: var(--bg-card-hover);
+        }
+
+        .course-card:hover::after {
+            opacity: 1;
+        }
+
+        .course-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .course-icon.yt { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+        .course-icon.tiktok { background: rgba(6, 182, 212, 0.1); color: #06b6d4; }
+        .course-icon.ai { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+        .course-icon.code { background: rgba(34, 197, 94, 0.1); color: #22c55e; }
+        .course-icon.design { background: rgba(249, 115, 22, 0.1); color: #f97316; }
+        .course-icon.marketing { background: rgba(236, 72, 153, 0.1); color: #ec4899; }
+        .course-icon.business { background: rgba(234, 179, 8, 0.1); color: #eab308; }
+        .course-icon.default { background: var(--accent-glow); color: var(--accent-light); }
+
+        .course-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .course-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .course-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .course-tag i {
+            font-size: 10px;
+        }
+
+        .course-arrow {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover .course-arrow {
+            background: var(--gradient-1);
+            border-color: transparent;
+            color: white;
+            transform: translateX(2px);
+        }
+
+        /* Loading Skeletons */
+        .skeleton-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+            animation: skeletonPulse 2s ease-in-out infinite;
+        }
+
+        .skeleton-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: var(--bg-secondary);
+            margin-bottom: 20px;
+        }
+
+        .skeleton-title {
+            height: 20px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            width: 80%;
+        }
+
+        .skeleton-title-2 {
+            height: 20px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            width: 60%;
+            margin-bottom: 20px;
+        }
+
+        .skeleton-meta {
+            height: 32px;
+            background: var(--bg-secondary);
+            border-radius: 100px;
+            width: 40%;
+        }
+
+        @keyframes skeletonPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+        }
+
+        /* Error State */
+        .error-state {
+            text-align: center;
+            padding: 80px 20px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .error-state i {
+            font-size: 48px;
+            color: var(--error);
+            margin-bottom: 20px;
+        }
+
+        .retry-btn {
+            margin-top: 20px;
+            padding: 12px 28px;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .retry-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0 60px;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: var(--accent-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-card-hover);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app {
+                padding: 0 16px;
+            }
+
+            header {
+                padding: 32px 0 24px;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .stats-bar {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+
+            .search-box {
+                flex-direction: column;
+                gap: 8px;
+                padding: 12px;
+            }
+
+            .search-btn {
+                width: 100%;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="bg-mesh"></div>
+    <div class="noise"></div>
+
+    <div class="app">
+        <header>
+            <div class="logo-badge">
+                <span class="pulse"></span>
+            Tech Courses By Ali
+            </div>
+            <h1>
+                Discover <span class="gradient-text">Premium Courses</span>
+            </h1>
+            <p class="subtitle">
+                Search and access thousands of tech courses directly from Google Drive. Built by Ali Rizwan.
+            </p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="searchInput" 
+                    placeholder="Search courses... e.g. YouTube, TikTok, AI"
+                    autocomplete="off"
+                >
+                <button class="search-btn" id="searchBtn">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="stats-bar" id="statsBar">
+            <div class="stat-item">
+                <i class="fas fa-book-open"></i>
+                <span><span class="count" id="totalCount">0</span> Courses</span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-filter"></i>
+                <span><span class="count" id="filteredCount">0</span> Showing</span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-bolt"></i>
+                <span>Live API</span>
+            </div>
+        </div>
+
+        <div class="courses-grid" id="coursesGrid">
+            <!-- Loading skeletons -->
+            <div class="skeleton-card">
+                <div class="skeleton-icon"></div>
+                <div class="skeleton-title"></div>
+                <div class="skeleton-title-2"></div>
+                <div class="skeleton-meta"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-icon"></div>
+                <div class="skeleton-title"></div>
+                <div class="skeleton-title-2"></div>
+                <div class="skeleton-meta"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-icon"></div>
+                <div class="skeleton-title"></div>
+                <div class="skeleton-title-2"></div>
+                <div class="skeleton-meta"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-icon"></div>
+                <div class="skeleton-title"></div>
+                <div class="skeleton-title-2"></div>
+                <div class="skeleton-meta"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-icon"></div>
+                <div class="skeleton-title"></div>
+                <div class="skeleton-title-2"></div>
+                <div class="skeleton-meta"></div>
+            </div>
+            <div class="skeleton-card">
+                <div class="skeleton-icon"></div>
+                <div class="skeleton-title"></div>
+                <div class="skeleton-title-2"></div>
+                <div class="skeleton-meta"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>API by <a href="#" target="_blank">Ali Rizwan</a> &middot; Built with the AHM7 Courses API</p>
+        </footer>
+    </div>
+
+    <script>
+        const API_BASE = 'https://ahm7courses.vercel.app/api/courses';
+        let allCourses = [];
+        let debounceTimer;
+
+        // Icon mapping based on course name keywords
+        function getCourseIcon(name) {
+            const lower = name.toLowerCase();
+            if (lower.includes('youtube') || lower.includes('yt')) return { icon: 'fab fa-youtube', class: 'yt' };
+            if (lower.includes('tiktok')) return { icon: 'fab fa-tiktok', class: 'tiktok' };
+            if (lower.includes('ai') || lower.includes('chatgpt') || lower.includes('machine learning') || lower.includes('ml')) return { icon: 'fas fa-robot', class: 'ai' };
+            if (lower.includes('python') || lower.includes('javascript') || lower.includes('coding') || lower.includes('programming') || lower.includes('dev')) return { icon: 'fas fa-code', class: 'code' };
+            if (lower.includes('design') || lower.includes('figma') || lower.includes('ui') || lower.includes('ux') || lower.includes('photoshop')) return { icon: 'fas fa-paint-brush', class: 'design' };
+            if (lower.includes('marketing') || lower.includes('seo') || lower.includes('ads') || lower.includes('facebook')) return { icon: 'fas fa-bullhorn', class: 'marketing' };
+            if (lower.includes('business') || lower.includes('entrepreneur') || lower.includes('startup')) return { icon: 'fas fa-chart-line', class: 'business' };
+            return { icon: 'fas fa-graduation-cap', class: 'default' };
+        }
+
+        function getCourseTag(name) {
+            const lower = name.toLowerCase();
+            if (lower.includes('youtube')) return { label: 'YouTube', icon: 'fab fa-youtube' };
+            if (lower.includes('tiktok')) return { label: 'TikTok', icon: 'fab fa-tiktok' };
+            if (lower.includes('ai') || lower.includes('chatgpt')) return { label: 'AI & ML', icon: 'fas fa-brain' };
+            if (lower.includes('python')) return { label: 'Python', icon: 'fab fa-python' };
+            if (lower.includes('javascript') || lower.includes('js')) return { label: 'JavaScript', icon: 'fab fa-js' };
+            if (lower.includes('design')) return { label: 'Design', icon: 'fas fa-palette' };
+            if (lower.includes('marketing')) return { label: 'Marketing', icon: 'fas fa-megaphone' };
+            return { label: 'Course', icon: 'fas fa-book' };
+        }
+
+        function createCourseCard(course, index) {
+            const iconData = getCourseIcon(course.name);
+            const tagData = getCourseTag(course.name);
+
+            const card = document.createElement('a');
+            card.className = 'course-card';
+            card.href = course.url;
+            card.target = '_blank';
+            card.style.animationDelay = `${index * 0.05}s`;
+
+            card.innerHTML = `
+                <div class="course-icon ${iconData.class}">
+                    <i class="${iconData.icon}"></i>
+                </div>
+                <h3 class="course-name">${course.name}</h3>
+                <div class="course-meta">
+                    <span class="course-tag">
+                        <i class="${tagData.icon}"></i>
+                        ${tagData.label}
+                    </span>
+                    <div class="course-arrow">
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </div>
+            `;
+
+            // Mouse glow effect
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                card.style.setProperty('--mouse-x', `${x}%`);
+                card.style.setProperty('--mouse-y', `${y}%`);
+            });
+
+            return card;
+        }
+
+        function renderCourses(courses) {
+            const grid = document.getElementById('coursesGrid');
+            grid.innerHTML = '';
+
+            if (courses.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <i class="fas fa-search"></i>
+                        <h3>No courses found</h3>
+                        <p>Try a different search term</p>
+                    </div>
+                `;
+                return;
+            }
+
+            courses.forEach((course, index) => {
+                grid.appendChild(createCourseCard(course, index));
+            });
+        }
+
+        function showError() {
+            const grid = document.getElementById('coursesGrid');
+            grid.innerHTML = `
+                <div class="error-state" style="grid-column: 1 / -1;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Failed to load courses</h3>
+                    <p>Please check your internet connection and try again.</p>
+                    <button class="retry-btn" onclick="fetchCourses()">
+                        <i class="fas fa-redo"></i> Retry
+                    </button>
+                </div>
+            `;
+        }
+
+        function updateStats(total, filtered) {
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('filteredCount').textContent = filtered;
+        }
+
+        async function fetchCourses(query = '') {
+            const grid = document.getElementById('coursesGrid');
+
+            // Show skeletons on initial load
+            if (allCourses.length === 0) {
+                grid.innerHTML = `
+                    <div class="skeleton-card"><div class="skeleton-icon"></div><div class="skeleton-title"></div><div class="skeleton-title-2"></div><div class="skeleton-meta"></div></div>
+                    <div class="skeleton-card"><div class="skeleton-icon"></div><div class="skeleton-title"></div><div class="skeleton-title-2"></div><div class="skeleton-meta"></div></div>
+                    <div class="skeleton-card"><div class="skeleton-icon"></div><div class="skeleton-title"></div><div class="skeleton-title-2"></div><div class="skeleton-meta"></div></div>
+                    <div class="skeleton-card"><div class="skeleton-icon"></div><div class="skeleton-title"></div><div class="skeleton-title-2"></div><div class="skeleton-meta"></div></div>
+                    <div class="skeleton-card"><div class="skeleton-icon"></div><div class="skeleton-title"></div><div class="skeleton-title-2"></div><div class="skeleton-meta"></div></div>
+                    <div class="skeleton-card"><div class="skeleton-icon"></div><div class="skeleton-title"></div><div class="skeleton-title-2"></div><div class="skeleton-meta"></div></div>
+                `;
+            }
+
+            try {
+                const url = query ? `${API_BASE}?q=${encodeURIComponent(query)}` : API_BASE;
+                const response = await fetch(url);
+
+                if (!response.ok) throw new Error('API Error');
+
+                const data = await response.json();
+
+                if (!data.success || !data.courses) throw new Error('Invalid data');
+
+                const courses = data.courses;
+
+                if (!query) {
+                    allCourses = courses;
+                }
+
+                renderCourses(courses);
+                updateStats(data.total || courses.length, courses.length);
+
+            } catch (error) {
+                console.error('Error fetching courses:', error);
+                showError();
+            }
+        }
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+
+        searchInput.addEventListener('input', (e) => {
+            clearTimeout(debounceTimer);
+            const query = e.target.value.trim();
+
+            debounceTimer = setTimeout(() => {
+                fetchCourses(query);
+            }, 400);
+        });
+
+        searchBtn.addEventListener('click', () => {
+            const query = searchInput.value.trim();
+            fetchCourses(query);
+        });
+
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const query = searchInput.value.trim();
+                fetchCourses(query);
+            }
+        });
+
+        // Initial load
+        fetchCourses();
+    </script>
+</body>
+</html>
